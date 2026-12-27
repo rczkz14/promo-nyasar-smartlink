@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Promo Nyasar - Buka Produk Shopee</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    margin: 0;
+    padding: 24px;
+    color: #222;
+  }
+  .card {
+    max-width: 420px;
+    margin: 50px auto;
+    background: white;
+    padding: 28px 22px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,.08);
+  }
+  h2 { margin-top: 0; }
+  p { color: #666; line-height: 1.5; }
+  a.button {
+    display: block;
+    padding: 16px;
+    margin-top: 18px;
+    border-radius: 10px;
+    background: #ee4d2d;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+  }
+  .small { font-size: 12px; margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h2>Promo Nyasar</h2>
+  <p>Produk pilihan sudah menunggu.</p>
+  <p>Tekan tombol di bawah untuk membuka produk di Shopee.</p>
+  <a id="openShopee" class="button" href="#">BUKA PRODUK DI SHOPEE</a>
+  <p class="small">Jika Shopee tidak terbuka, gunakan menu browser untuk membuka halaman ini di Safari atau Chrome.</p>
+</div>
+
+<script>
+(function () {
+  const params = new URLSearchParams(window.location.search);
+  const affiliateUrl = params.get("url");
+  const button = document.getElementById("openShopee");
+
+  if (!affiliateUrl) {
+    button.textContent = "LINK PRODUK TIDAK TERSEDIA";
+    button.removeAttribute("href");
+    button.style.opacity = "0.5";
+    return;
+  }
+
+  try {
+    const parsed = new URL(affiliateUrl);
+    if (parsed.hostname !== "atid.me") throw new Error("Invalid affiliate host");
+    button.href = parsed.href;
+  } catch (e) {
+    button.textContent = "LINK TIDAK VALID";
+    button.removeAttribute("href");
+    button.style.opacity = "0.5";
+  }
+})();
+</script>
+</body>
+</html>
